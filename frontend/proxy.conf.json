@@ -1,0 +1,6 @@
+{
+  "/convert": {
+    "target": "http://localhost:4567",
+    "secure": false
+  }
+}

@@ -1,0 +1,46 @@
+/* global styles for landing page */
+:root {
+  --bg: #0F1923;
+  --accent: #F97316;
+  --accent-hover: #ff852e;
+  --text: #F8FAFC;
+  --secondary: #94A3B8;
+  --card-bg: #1E2A35;
+  --border: #475569;
+}
+html, body {
+  margin:0; padding:0; min-height:100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  scroll-behavior: smooth;
+  /* subtle grid */
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-repeat: repeat;
+  background-size: 40px 40px;
+}
+
+/* headings and text defaults */
+h1, h2, h3, h4, h5, h6 { margin:0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* utility for fade-in sections */
+section { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+section.visible { opacity: 1; transform: translateY(0); }
+
+/* button styles */
+.btn { display: inline-block; padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 600;
+       border-radius: 4px; cursor: pointer; text-align: center; user-select: none;
+       transition: box-shadow 0.3s, background-color 0.3s, transform 0.1s;
+}
+.btn-primary { background: var(--accent); color: var(--text); border: none; }
+.btn-primary:hover { box-shadow: 0 0 8px var(--accent); background: var(--accent-hover); }
+.btn-secondary { background: none; color: var(--accent); border: 1px solid var(--accent); }
+.btn-secondary:hover { background: rgba(249,115,22,0.1); }
+
+/* responsive grid helper */
+.row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.col { flex: 1; }
+@media(max-width: 768px) { .row { flex-direction: column; } }

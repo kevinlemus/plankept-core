@@ -1,0 +1,126 @@
+<div class="header">
+  <span class="logo">Plan<span class="accent">K</span>ept</span>
+</div>
+
+<section id="hero" class="section hero">
+  <div class="hero-content">
+    <h1>Stop your takeoff software from slowing down on large plan sets</h1>
+    <p class="sub">PlanKept optimizes heavy PDF plan sets before import. Works with zzTakeoff, StackCT, PlanSwift and more. Runs 100% locally. Nothing uploaded. Ever.</p>
+    <button class="btn btn-primary" type="button" (click)="openDownloadDialog()">Download Free — Windows</button>
+    <p *ngIf="showDownloadHint" class="download-hint">Your browser controls where the file is saved. Open the downloaded MSI from your downloads bar or Downloads folder to launch the installer.</p>
+    <p class="trusted">Trusted by estimators on commercial jobs across the US.</p>
+    <p class="small">Free to try. $37 to unlock watermark-free exports. No subscription.</p>
+  </div>
+</section>
+
+<section id="features" class="section features">
+  <div class="row">
+    <div class="col card">
+      <div class="icon">
+        <!-- document icon -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <h3>Stops Mid-Session Lag</h3>
+      <p>Converts heavy PDF plan sets into optimized images before import. Your takeoff software runs smoothly even on 500 page commercial jobs.</p>
+    </div>
+    <div class="col card">
+      <div class="icon">
+        <!-- shield/lock icon -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l8 4v4c0 5-3.8 9.7-8 12-4.2-2.3-8-7-8-12V6z"/>
+          <rect x="9" y="11" width="6" height="4" rx="1"/>
+        </svg>
+      </div>
+      <h3>Your Files Stay Local</h3>
+      <p>All processing happens on your machine. No uploads. No cloud. No account required. Your plans never leave your computer.</p>
+    </div>
+    <div class="col card">
+      <div class="icon">
+        <!-- list/order icon -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </div>
+      <h3>Correct Page Order Every Time</h3>
+      <p>Zero padded filenames mean your pages sort correctly every time. No more manual reordering on large plan sets.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section how">
+  <h2>How it works</h2>
+  <div class="row steps">
+    <div class="col step">
+      <div class="num">1</div>
+      <p>Drop your PDF plan set into PlanKept</p>
+    </div>
+    <div class="col step">
+      <div class="num">2</div>
+      <p>App optimizes each page locally at 150 DPI</p>
+    </div>
+    <div class="col step">
+      <div class="num">3</div>
+      <p>Import the optimized folder directly into your takeoff software</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section pricing">
+  <h2>Pricing</h2>
+  <div class="row plans">
+    <div class="col plan">
+      <h3>Free Trial</h3>
+      <p class="price">$0</p>
+      <ul>
+        <li>Unlimited pages</li>
+        <li>Watermark on output</li>
+        <li>Local processing</li>
+      </ul>
+      <button class="btn btn-secondary" type="button" (click)="openDownloadDialog()">Download</button>
+    </div>
+    <div class="col plan pro">
+      <h3>Pro — One Time</h3>
+      <p class="price">$37</p>
+      <ul>
+        <li>Unlimited pages</li>
+        <li>No watermark</li>
+        <li>Local processing</li>
+        <li>Keep forever</li>
+      </ul>
+      <a class="btn btn-primary" [href]="gumroadUrl" target="_blank">Buy Now</a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer" class="footer">
+  <div class="footer-left">
+    <span class="logo">Plan<span class="accent">K</span>ept</span>
+  </div>
+  <div class="footer-center">
+    <p>Independent tool. Not affiliated with any takeoff software vendor.</p>
+    <p>All processing occurs locally. No files uploaded or transmitted.</p>
+    <p>Provided as-is without warranty of any kind.</p>
+  </div>
+  <div class="footer-right">
+    <p>support@plankept.com</p>
+    <p>© 2026 PlanKept</p>
+  </div>
+</footer>
+
+<div *ngIf="showDownloadDialog" class="download-modal-backdrop" (click)="closeDownloadDialog()">
+  <div class="download-modal" role="dialog" aria-modal="true" aria-labelledby="download-title" (click)="$event.stopPropagation()">
+    <p class="eyebrow">Windows Installer</p>
+    <h2 id="download-title">Download PlanKept</h2>
+    <p>Your browser decides whether to ask where to save the file or place it directly in Downloads. Websites cannot auto-run an installer after download.</p>
+    <p>After the file finishes downloading, open <strong>PlanKept-1.0.2.msi</strong> from your browser downloads tray or your Downloads folder to install PlanKept.</p>
+    <div class="download-actions">
+      <a class="btn btn-primary" [href]="downloadUrl" download (click)="beginDownload()">Start Download</a>
+      <button class="btn btn-secondary" type="button" (click)="closeDownloadDialog()">Cancel</button>
+    </div>
+  </div>
+</div>

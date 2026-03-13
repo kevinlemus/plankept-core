@@ -1,0 +1,32 @@
+# Java
+/backend/target/
+**/*.class
+*.log
+
+# Node
+/frontend/node_modules/
+/frontend/dist/
+/landing/node_modules/
+/landing/dist/
+
+# IDE
+.vscode/
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+.venv/
+
+# Packaging and generated outputs
+/backend/target/
+/build/
+/dist/
+/extract/
+/tmpjar/
+/sample_Optimized/
+/install.log
+/out.zip
+/tmp.exe
